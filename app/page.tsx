@@ -104,7 +104,7 @@ export default function Home() {
                 </Link>
                 <a
                   className="download-link"
-                  href={`/api/download/${book.slug}`}
+                  href={book.pdf}
                   download={book.fileName}
                 >
                   <span>Download PDF</span>

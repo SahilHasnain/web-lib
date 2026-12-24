@@ -118,7 +118,7 @@ export default async function BookPage({ params }: BookPageProps) {
             </dl>
             <a
               className="download-link"
-              href={`/api/download/${book.slug}`}
+              href={book.pdf}
               download={book.fileName}
             >
               <span>Download PDF</span>

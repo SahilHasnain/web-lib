@@ -29,31 +29,29 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy to GitHub Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is configured for static export (`output: "export"` in `next.config.ts`).
+The `.github/workflows/deploy.yml` workflow builds the site with `npm run build`
+on pushes to `main` and deploys the generated `out/` directory to GitHub Pages.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To serve the site at `https://books.bloomoralabs.org`:
+
+1. In the repository settings, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+2. Point the `books.bloomoralabs.org` DNS record to GitHub Pages and wait for HTTPS certificate provisioning.
+3. `public/CNAME` is copied into `out/CNAME` during the build so GitHub Pages uses the custom domain.
+
+For local verification, run `npm ci && npm run build` and inspect `out/`.
 
 ## SEO Configuration
 
-The canonical production URL is configured as `https://books.durood.live`.
+The canonical production URL is configured as `https://books.bloomoralabs.org` in `lib/site.ts`.
 The app generates page metadata, canonical URLs, Open Graph metadata, JSON-LD
 book data, `sitemap.xml`, and `robots.txt`. The sitemap is available at
 `/sitemap.xml` after deployment.
 
-## Download Tracking
+## Downloads
 
-Downloads are counted through a server-only Appwrite integration. Configure the
-variables in `.env.example` in the deployment environment. The Appwrite
-database collection must contain one document per book, with the document ID
-matching the book's `downloadCounterId` value and a numeric `downloadCount`
-attribute initialized to `0`. Counter document IDs may be shorter than public
-book slugs because Appwrite limits document IDs to 36 characters.
-
-Counter documents are created automatically on the first download. Existing
-documents are incremented atomically, so adding a book only requires updating
-the book metadata in `lib/books.ts`.
-
-The API key must have permission to update documents in this collection. Do
-not expose it as a `NEXT_PUBLIC_` variable.
+Download links point directly to the PDFs in `public/pdfs/`. Static hosting does
+not run server API routes, so the former Appwrite download-counter endpoint has
+been removed.
