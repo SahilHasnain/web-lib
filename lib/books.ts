@@ -24,6 +24,18 @@ export const books: Book[] = [
     fileName: "addawatul-makkiyyah-english-digital.pdf",
   },
   {
+    slug: "bahar-e-shariat-easy-roman-urdu-part-1",
+    downloadCounterId: "bahar-shariat-part-1",
+    title: "Bahar-e-Shariat — Part 1 (Easy Roman Urdu)",
+    description:
+      "Read Part 1 of Bahar-e-Shariat in Easy Roman Urdu, covering foundational Islamic beliefs and related teachings.",
+    collection: "Islamic law",
+    language: "Easy Roman Urdu",
+    coverImage: "/covers/bahar-e-shariat-easy-roman-urdu-part-1-digital.png",
+    pdf: "/pdfs/bahar-e-shariat-easy-roman-urdu-part-1-digital.pdf",
+    fileName: "bahar-e-shariat-easy-roman-urdu-part-1-digital.pdf",
+  },
+  {
     slug: "ikhteyarate-mustafa-english",
     downloadCounterId: "ikhteyarate-mustafa-english",
     title: "Ikhteyarate Mustafa (English)",
